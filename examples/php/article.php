@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php article.php
 
 $params = http_build_query([
-    'query' => 'https://www.euronews.com/2026/12/06/poland-intercepts-russian-il-20-reconnaissance-plane-over-baltic-sea',
+    'query' => 'https://www.euronews.com/2026/12/28/portugal-ends-year-with-fuel-prices-rising-twice-in-one-week',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/euronews/article?' . $params);

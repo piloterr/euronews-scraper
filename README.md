@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Euronews Scraper API by Piloterr – scrape Euronews data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=euronews-scraper"><img src="images/banner.png" alt="Euronews Scraper API by Piloterr – scrape Euronews data as JSON" width="100%"></a>
 </p>
 
 # Euronews Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=euronews-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Euronews Scraper API** lets you extract public data from Euronews as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Euronews Article API** — Read one Euronews story: headline, byline, timestamps, and paragraphs.
-- **Euronews Search API** — List Euronews stories from the front page, a section URL, or a keyword.
+- **Euronews Article API** — Get the headline, summary, authors, dates, section, image and text of a Euronews story from its URL, to follow European news.
+- **Euronews Search API** — List Euronews headlines and URLs from the front page or a section, or filter front-page titles by keyword, to watch Europe.
 
 Use it for media monitoring, news aggregation, sentiment analysis, market intelligence or grounding LLM answers with fresh articles.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Euronews Article API](#euronews-article-api) | `/v2/euronews/article` | 100 | Read one Euronews story |
-| [Euronews Search API](#euronews-search-api) | `/v2/euronews/search` | 100 | List Euronews stories from the front page, a section URL, or a keyword. |
+| [Euronews Article API](#euronews-article-api) | `/v2/euronews/article` | 100 | Get the headline, summary, authors, dates, section, image and text of a Euronews story from its URL, to follow European news. |
+| [Euronews Search API](#euronews-search-api) | `/v2/euronews/search` | 100 | List Euronews headlines and URLs from the front page or a section, or filter front-page titles by keyword, to watch Europe. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for media monitoring, news aggregation, sentiment analysis, market intell
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=euronews-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Euronews Article API
 
-Read one Euronews story: headline, byline, timestamps, and paragraphs.
+Get the headline, summary, authors, dates, section, image and text of a Euronews story from its URL, to follow European news.
 
 `GET | POST https://api.piloterr.com/v2/euronews/article` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one Euronews story: headline, byline, timestamps, and paragraphs.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Euronews article URL from search. |
+| `query` | string | ✅ | Full URL of a story on euronews.com, such as a url value returned by Euronews Search. |
 
 ### Python example
 
@@ -68,7 +68,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/euronews/article",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.euronews.com/2026/12/06/poland-intercepts-russian-il-20-reconnaissance-plane-over-baltic-sea",
+        "query": "https://www.euronews.com/2026/12/28/portugal-ends-year-with-fuel-prices-rising-twice-in-one-week",
     },
     timeout=120,
 )
@@ -88,12 +88,13 @@ type EuronewsArticle = {
   section?: string;
   image_url?: string;
   paragraphs?: string[];
+  updated_at?: string;
   description?: string;
   published_at?: string;
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.euronews.com/2026/12/06/poland-intercepts-russian-il-20-reconnaissance-plane-over-baltic-sea",
+  "query": "https://www.euronews.com/2026/12/28/portugal-ends-year-with-fuel-prices-rising-twice-in-one-week",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/euronews/article?${params}`, {
@@ -114,7 +115,7 @@ POST https://api.piloterr.com/v2/euronews/article
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.euronews.com/2026/12/06/poland-intercepts-russian-il-20-reconnaissance-plane-over-baltic-sea"}
+{"query": "https://www.euronews.com/2026/12/28/portugal-ends-year-with-fuel-prices-rising-twice-in-one-week"}
 ```
 </details>
 
@@ -124,19 +125,20 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "url": "https://www.euronews.com/2026/12/06/poland-intercepts-russian-il-20-reconnaissance-plane-over-baltic-sea",
-  "title": "Poland intercepts Russian Il-20 reconnaissance plane over Baltic Sea",
+  "url": "https://www.euronews.com/2026/12/28/barcelona-to-hike-cruise-passenger-tax-by-173-come-2030-as-city-tackles-overtourism",
+  "title": "Barcelona to hike cruise passenger tax by 173% come 2030 as city tackles overtourism",
   "authors": [
     "example"
   ],
-  "section": "Europe",
-  "image_url": "https://images.euronews.com/articles/stories/10/02/26/77/1440x810_cmsv2_705a579f-e951-5ed8-a802-590a42cd4e83-10022677.jpg",
+  "section": "Travel News",
+  "image_url": "https://images.euronews.com/articles/stories/10/05/05/76/1440x810_cmsv2_1b849128-688a-5cd6-a628-98360d620649-10050576.jpg",
   "paragraphs": [
     "The Ring is Euronews’ weekly political showdown, where Europe’s toughest debates meet their boldest voices. In each episode, two politica…",
-    "Go beyond the headlines with Euronews EU.XL — a deep dive into the EU’s key policies and decisions through videos, explainers, polls, and…"
+    "Travellers visiting Barcelona via cruise ship will likely face higher tourist taxes from 2027."
   ],
-  "description": "\"The Russians did not violate our airspace, but they posed a threat to other aircraft. After the interception, they flew off toward Russi…",
-  "published_at": "2026-12-06T15:38:56+01:00"
+  "updated_at": "2026-12-28T13:52:50+01:00",
+  "description": "The first increase will take effect in April 2027, with the new charge applying to passengers whose ships dock in the city for 12 hours o…",
+  "published_at": "2026-12-28T13:32:50+01:00"
 }
 ```
 
@@ -144,18 +146,19 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `title` | string |  |
-| `authors` | string[] |  |
-| `section` | string |  |
-| `image_url` | string |  |
-| `paragraphs` | string[] |  |
-| `description` | string |  |
-| `published_at` | string |  |
+| `url` | string | URL of the story. |
+| `title` | string | Headline of the story. |
+| `authors` | string[] | Names of the credited authors. |
+| `section` | string | Section of the site, such as Business or Travel News. |
+| `image_url` | string | URL of the main image. |
+| `paragraphs` | string[] | Text lines of the page, one string per paragraph, which can include promotional lines. |
+| `updated_at` | string | Last update date and time, ISO 8601 with offset. |
+| `description` | string | Short summary published with the story. |
+| `published_at` | string | Publication date and time, ISO 8601 with offset. |
 
 ## Euronews Search API
 
-List Euronews stories from the front page, a section URL, or a keyword.
+List Euronews headlines and URLs from the front page or a section, or filter front-page titles by keyword, to watch Europe.
 
 `GET | POST https://api.piloterr.com/v2/euronews/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -163,8 +166,8 @@ List Euronews stories from the front page, a section URL, or a keyword.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | — | Keyword, a Euronews URL, or empty for the front page. |
-| `page` | number | — | Page number. Starts at 1. |
+| `query` | string | — | A keyword looked up in front-page titles, or a section URL on euronews.com. Empty returns the front page. |
+| `page` | number | — | Page number starting at 1, with 20 results per page. |
 
 ### Python example
 
@@ -177,7 +180,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/euronews/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.euronews.com",
+        "query": "https://www.euronews.com/business",
     },
     timeout=120,
 )
@@ -194,7 +197,6 @@ type EuronewsSearch = {
   results?: {
     url?: string;
     title?: string;
-    image_url?: string;
   }[];
   pagination?: {
     next?: unknown;
@@ -206,7 +208,7 @@ type EuronewsSearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.euronews.com",
+  "query": "https://www.euronews.com/business",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/euronews/search?${params}`, {
@@ -227,7 +229,7 @@ POST https://api.piloterr.com/v2/euronews/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.euronews.com"}
+{"query": "https://www.euronews.com/business"}
 ```
 </details>
 
@@ -239,9 +241,12 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "url": "https://www.euronews.com/2026/12/06/poland-intercepts-russian-il-20-reconnaissance-plane-over-baltic-sea",
-      "title": "Poland intercepts Russian Il-20 reconnaissance plane over Baltic Sea",
-      "image_url": "https://images.euronews.com/articles/stories/10/02/26/77/1440x810_cmsv2_705a579f-e951-5ed8-a802-590a42cd4e83-10022677.jpg"
+      "url": "https://www.euronews.com/2026/12/28/slovak-pm-fico-criticises-eu-sanctions-as-he-meets-putin-in-moscow",
+      "title": "Slovak PM Fico criticises EU sanctions as he meets Putin in Moscow"
+    },
+    {
+      "url": "https://www.euronews.com/2026/12/28/portugal-ends-year-with-fuel-prices-rising-twice-in-one-week",
+      "title": "Portugal ends year with fuel prices rising twice in one week"
     }
   ],
   "pagination": {
@@ -258,11 +263,10 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Matching stories: url, title and, when the card has an image, image_url. |
 | `results[].url` | string |  |
 | `results[].title` | string |  |
-| `results[].image_url` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page (results in this response), total_results, total_pages and next. |
 | `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -296,7 +300,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Euronews plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Euronews plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=euronews-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -312,11 +316,11 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/euronews/article` **100**, `/v2/euronews/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/euronews/article` **100**, `/v2/euronews/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=euronews-scraper) for plans.
 
 ### What data does the Euronews API return?
 
-Each endpoint returns structured JSON: **Euronews Article** — `url`, `title`, `authors`, `section`, `image_url`, `paragraphs`; **Euronews Search** — `results[]`, `results[].url`, `results[].title`, `results[].image_url`, `pagination`, `pagination.next`.
+Each endpoint returns structured JSON: **Euronews Article** — `url`, `title`, `authors`, `section`, `image_url`, `paragraphs`; **Euronews Search** — `results[]`, `results[].url`, `results[].title`, `pagination`, `pagination.next`, `pagination.page`.
 
 ### How do I paginate Euronews results?
 
@@ -355,20 +359,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=euronews-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=euronews-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=euronews-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=euronews-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Euronews is a trademark of its respective owner. This repository is not affiliated with or endorsed by Euronews. Examples are released under the MIT license.</sub>
